@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-17T10:30:00Z",
+  "scope_statement": "Seed registry of retracted claims, non-replicated candidates, and certified model exclusions to preserve diagnostic failure modes without overclaiming beyond cited evidence.",
+  "entries": [
+    {
+      "id": "GCL-SC-FAIL-0001",
+      "material_or_claim": "Carbonaceous sulfur hydride (C-S-H) room-temperature claim (288 K, 267 GPa)",
+      "family": "polyhydride",
+      "conditions": {
+        "pressure_gpa": 267.0,
+        "target_temp_k": 288.0,
+        "synthesis_route": "Diamond anvil cell photochemical synthesis"
+      },
+      "failure_category": "retracted_data_integrity",
+      "evidence_boundary": "published_retraction",
+      "decisive_observation": "Nature retracted the 2020 article in September 2022 due to non-standard background subtraction in magnetic susceptibility data that undermined confidence in the reported superconducting transition.",
+      "lesson_for_models": "Raw, unsubtracted magnetic susceptibility and transport data plus independent phase identification are mandatory before treating a claimed Tc as a benchmark target.",
+      "provenance": [
+        {
+          "label": "Nature retraction notice (2022)",
+          "url": "https://doi.org/10.1038/s41586-022-05294-9"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0002",
+      "material_or_claim": "Nitrogen-doped lutetium hydride (Lu-N-H) near-ambient claim (294 K, 1 GPa)",
+      "family": "polyhydride",
+      "conditions": {
+        "pressure_gpa": 1.0,
+        "target_temp_k": 294.0,
+        "synthesis_route": "High-pressure diamond anvil cell"
+      },
+      "failure_category": "retracted_data_integrity",
+      "evidence_boundary": "published_retraction",
+      "decisive_observation": "Nature retracted the 2023 article in November 2023 at the request of eight co-authors citing issues with data provenance, sample composition, and resistance/magnetic measurements.",
+      "lesson_for_models": "Do not fit machine-learning Tc predictors or hydride stabilization models to unreplicated near-ambient claims; maintain strict provenance filtering.",
+      "provenance": [
+        {
+          "label": "Nature retraction notice (2023)",
+          "url": "https://doi.org/10.1038/s41586-023-06774-2"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0003",
+      "material_or_claim": "Copper-substituted lead apatite (LK-99, Pb9Cu(PO4)6O) ambient-pressure claim",
+      "family": "apatite-or-oxide",
+      "conditions": {
+        "pressure_gpa": 0.0001,
+        "target_temp_k": 400.0,
+        "synthesis_route": "Solid-state reaction"
+      },
+      "failure_category": "non_replicated_transport_artifact",
+      "evidence_boundary": "independent_non_replication",
+      "decisive_observation": "Independent syntheses traced the sharp resistivity drop near 385 K to a structural phase transition in Cu2S impurity phases, and partial levitation to ferromagnetism/diamagnetism rather than bulk Meissner expulsion.",
+      "lesson_for_models": "Abrupt resistance drops without verified bulk Meissner expulsion, zero-resistance four-probe confirmation, and single-phase XRD/composition control are insufficient evidence of superconductivity.",
+      "provenance": [
+        {
+          "label": "Documentary Chapter 01 (Meissner distinction)",
+          "url": "https://grandchallenge.ai/assets/research/explained/superconductivity/documentary.html#phenomenon"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0004",
+      "material_or_claim": "Documentary toy binary candidate x=0.5 (E = -50 +/- 10 meV/atom vs x=0.25 at -200 meV/atom)",
+      "family": "model-candidate",
+      "conditions": {
+        "pressure_gpa": 0.0001,
+        "target_temp_k": 293.0,
+        "synthesis_route": "Hypothetical binary phase model (laboratory Exhibit 02)"
+      },
+      "failure_category": "thermodynamic_hull_disadvantage",
+      "evidence_boundary": "certified_model_exclusion",
+      "decisive_observation": "Candidate lower bound (-60 meV/atom) lies 73.3 meV/atom above the 2/3-1/3 competing mixture upper bound (-133.3 meV/atom); verified in exact integer arithmetic (Lean 4 theorem documentary_hull_example_witness).",
+      "lesson_for_models": "Cheap interval-bounded convex-hull certificates can rule out thermodynamically disadvantaged candidates without expensive full-property calculations, while leaving metastability explicitly out of scope.",
+      "provenance": [
+        {
+          "label": "GCL Exploratory Laboratory Exhibit 02",
+          "url": "https://grandchallenge.ai/assets/research/explained/superconductivity/laboratory.html#stability"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0005",
+      "material_or_claim": "Half-filled 2D single-band lattice (tx=100 meV, ty=40 meV) targeting 293 K",
+      "family": "model-candidate",
+      "conditions": {
+        "pressure_gpa": 0.0001,
+        "target_temp_k": 293.0,
+        "synthesis_route": "Idealized 2D nearest-neighbour tight-binding model (INTELLECT #146)"
+      },
+      "failure_category": "phase_stiffness_ceiling_violation",
+      "evidence_boundary": "certified_model_exclusion",
+      "decisive_observation": "Separate-occupation relaxation allows 367.0 K (>293 K), but enforcing a shared occupation tightens the BKT ceiling by 36.34% to 233.6 K, excluding the 293 K target under the stated model assumptions.",
+      "lesson_for_models": "Coupling directional constraints through a shared electronic state removes unphysical relaxations and can exclude targets that separate bounds fail to rule out.",
+      "provenance": [
+        {
+          "label": "INTELLECT #146 numerical replay",
+          "url": "https://github.com/grandchallenge/INTELLECT/pull/146#issuecomment-7698120552"
+        }
+      ]
+    }
+  ]
+}

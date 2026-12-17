@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grandchallenge.ai/schemas/superconductivity/failure_modes.schema.json",
+  "title": "GCL Superconductivity Failure Modes & Negative Results Registry",
+  "description": "Structured record of ruled-out, unstable, retracted, or non-replicated superconducting material candidates and hypotheses (Chapter 08 Discovery & Validation).",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "scope_statement", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope_statement": {
+      "type": "string",
+      "minLength": 20
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "material_or_claim",
+          "family",
+          "conditions",
+          "failure_category",
+          "evidence_boundary",
+          "decisive_observation",
+          "lesson_for_models",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^GCL-SC-FAIL-[0-9]{4}$"
+          },
+          "material_or_claim": { "type": "string", "minLength": 3 },
+          "family": {
+            "type": "string",
+            "enum": [
+              "polyhydride",
+              "cuprate",
+              "nickelate",
+              "iron-based",
+              "conventional-alloy",
+              "apatite-or-oxide",
+              "model-candidate"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "required": ["pressure_gpa", "target_temp_k"],
+            "additionalProperties": false,
+            "properties": {
+              "pressure_gpa": { "type": "number", "minimum": 0 },
+              "target_temp_k": { "type": "number", "minimum": 0 },
+              "synthesis_route": { "type": "string" }
+            }
+          },
+          "failure_category": {
+            "type": "string",
+            "enum": [
+              "retracted_data_integrity",
+              "non_replicated_transport_artifact",
+              "thermodynamic_hull_disadvantage",
+              "phase_stiffness_ceiling_violation",
+              "dynamical_phonon_instability",
+              "competing_order_suppression"
+            ]
+          },
+          "evidence_boundary": {
+            "type": "string",
+            "enum": [
+              "published_retraction",
+              "independent_non_replication",
+              "certified_model_exclusion",
+              "ab_initio_calculation"
+            ]
+          },
+          "decisive_observation": { "type": "string", "minLength": 15 },
+          "lesson_for_models": { "type": "string", "minLength": 15 },
+          "provenance": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["label", "url"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 3 },
+                "url": { "type": "string", "pattern": "^https?://" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
