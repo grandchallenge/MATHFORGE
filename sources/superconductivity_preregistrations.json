@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25T08:30:00Z",
+  "verification_contract": [
+    "Four-probe electrical transport showing reproducible zero resistance within instrument noise floor across multiple contacts.",
+    "Bulk Meissner flux expulsion (ZFC and FC magnetic susceptibility) with raw, unsubtracted background curves and verified superconducting volume fraction.",
+    "Thermodynamic bulk signature (specific-heat jump Delta C / Tc or magnetic penetration depth) inconsistent with filamentary impurity phases.",
+    "Single-phase structural and compositional identity (XRD/TEM/EDS) ruling out known transport-artifact impurities (e.g. Cu2S)."
+  ],
+  "dossiers": [
+    {
+      "id": "GCL-SC-PREREG-0001",
+      "title": "Matched 2x2 Epitaxial Strain x Hole-Doping Nonadditivity in Bilayer La3Ni2O7 Thin Films",
+      "target_system": "Epitaxially strained La3Ni2O7 thin films on lattice-matched oxide substrates (ambient pressure)",
+      "discriminating_question": "Does compressive strain enhance ambient-pressure Tc in bilayer La3Ni2O7 primarily by increasing pairing scale T* or by modifying multiband phase stiffness D_s, and do strain and carrier doping interact nonadditively?",
+      "competing_hypotheses": [
+        "H1 (Additive bandwidth/pairing): Strain and hole doping act independently on carrier density and orbital splitting, yielding negligible nonadditivity |I_ab| relative to sample variance.",
+        "H2 (Coupled orbital-stiffness interaction): Compressive strain shifts d_{z^2}-d_{x^2-y^2} hybridization nonlinearly with filling, producing measurable nonadditivity I_ab != 0 in superfluid stiffness lambda_L^-2 distinct from gap scaling."
+      ],
+      "required_observables": [
+        {
+          "observable": "Superfluid stiffness (lambda_L^-2)",
+          "probe": "Two-coil mutual inductance or microwave resonator",
+          "control": "Matched film thickness, oxygen annealing stoichiometry, and residual resistivity ratio"
+        },
+        {
+          "observable": "Single-particle excitation gap (Delta)",
+          "probe": "Scanning tunneling spectroscopy (STS) or planar tunneling",
+          "control": "Same wafer/growth batch as stiffness sample"
+        },
+        {
+          "observable": "In-plane lattice strain and c-axis compression",
+          "probe": "Reciprocal-space X-ray diffraction (RSM-XRD)",
+          "control": "Verify coherent strain without relaxation or Ruddlesden-Popper intergrowths"
+        }
+      ],
+      "predicted_signature": "Our 2-orbital bilayer model predicts nonzero strain x doping stiffness nonadditivity (I_ab = -4.12 meV under -2% strain and -0.15 hole doping) with opposite sign between compressive and tensile strain regimes.",
+      "falsification_criterion": "Model is falsified if matched coherent films across all four 2x2 corners show strictly additive stiffness scaling within +/- 5% experimental uncertainty, or if stiffness and gap scale identically without orbital-hybridization shift.",
+      "evidence_boundary": "pre_registered_hypothesis",
+      "provenance": [
+        {
+          "label": "Strained La3Ni2O7 ambient film study (Nature 638, 935, 2025)",
+          "url": "https://doi.org/10.1038/s41586-024-08525-3"
+        },
+        {
+          "label": "MATHSOLVE multiband_quantum_geometry.py (#1681)",
+          "url": "https://github.com/grandchallenge/MATHSOLVE/pull/1681"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-PREREG-0002",
+      "title": "Multiplicative Phonon-Hardening x Coupling Nonadditivity in Light-Element MgB2-Class Borides",
+      "target_system": "Chemically pre-compressed / hole-doped MgB2-derivative covalent borides and B-C-N frameworks (ambient pressure)",
+      "discriminating_question": "In sigma-band covalent phonon superconductors, does combining lattice pre-compression (raising omega_log) with carrier tuning (raising lambda) produce super-additive Tc gains consistent with matrix-free Eliashberg implicit sensitivity?",
+      "competing_hypotheses": [
+        "H1 (Linear additive extrapolation): Independent perturbations to phonon frequency and electronic DOS add linearly without multiplicative enhancement.",
+        "H2 (Eliashberg multiplicative synergy): Because T* scales jointly with phonon frequency and strong-coupling kernel eigenvalue, combined omega + lambda interventions exhibit strong positive nonadditivity I_ab > 0 verified by Raman + isotope exponent."
+      ],
+      "required_observables": [
+        {
+          "observable": "Zone-center E_{2g} phonon frequency and linewidth",
+          "probe": "Raman scattering / inelastic X-ray scattering",
+          "control": "Undoped reference MgB2 measured on identical spectrometer"
+        },
+        {
+          "observable": "Boron isotope exponent (alpha_B)",
+          "probe": "10B vs 11B isotopically substituted bulk samples (magnetization + specific heat)",
+          "control": "Identical synthesis batch and lattice parameter verification"
+        }
+      ],
+      "predicted_signature": "Matrix-free Eliashberg evaluation predicts positive nonadditivity I_ab > 0 (+2.5 to +3.5 K for simultaneous +20% omega and +20% lambda shifts around MgB2), with implicit sensitivity dT*/dtheta ~ 69 K per unit lambda scaling.",
+      "falsification_criterion": "Falsified if simultaneous phonon hardening and DOS enhancement yield sub-additive or decreasing Tc due to competing structural/charge-density-wave instability or anharmonic suppression not captured in the harmonic Eliashberg kernel.",
+      "evidence_boundary": "pre_registered_hypothesis",
+      "provenance": [
+        {
+          "label": "MgB2 discovery (Nagamatsu et al., Nature 410, 63, 2001)",
+          "url": "https://doi.org/10.1038/35065039"
+        },
+        {
+          "label": "MATHSOLVE eliashberg_operator.py (#1681)",
+          "url": "https://github.com/grandchallenge/MATHSOLVE/pull/1681"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-PREREG-0003",
+      "title": "Direct Discrimination of Quantum-Metric Superfluid Weight in Isolated Flat-Band Superconductors",
+      "target_system": "Tunable moire / kagome / Lieb-like flat-band superconducting heterostructures",
+      "discriminating_question": "When electronic band dispersion is tuned toward flatness (W -> 0), does the measured superfluid stiffness D_s exceed the conventional band-curvature upper bound D_conv, requiring a nonzero Peotta-Torma quantum-metric contribution?",
+      "competing_hypotheses": [
+        "H1 (Conventional dispersive stiffness): Superfluid stiffness collapses proportionally to measured Fermi velocity / bandwidth W as the band flattens.",
+        "H2 (Geometric superfluid weight): Superfluid stiffness remains bounded below by D_geom proportional to Delta * M_BZ even when W << Delta."
+      ],
+      "required_observables": [
+        {
+          "observable": "Quasiparticle band dispersion width W",
+          "probe": "Nano-ARPES or quantum-capacitance compressibility spectroscopy",
+          "control": "Measure across gate-tuned flat-band regime in same device"
+        },
+        {
+          "observable": "Superfluid stiffness D_s",
+          "probe": "Kinetic inductance / microwave resonator shift",
+          "control": "Separate normal-state sheet resistance and contact impedance"
+        }
+      ],
+      "predicted_signature": "Measured D_s remains strictly above the conventional curvature ceiling D_conv(W) by a factor > 3x in the W < Delta flat-band regime and scales linearly with the tunneling gap Delta rather than bandwidth W.",
+      "falsification_criterion": "Falsified if D_s tracks W linearly to zero within experimental bounds or if apparent stiffness arises from adjacent dispersive bands rather than the flat band.",
+      "evidence_boundary": "pre_registered_hypothesis",
+      "provenance": [
+        {
+          "label": "Peotta & Torma, Nat. Commun. 6, 8944 (2015)",
+          "url": "https://doi.org/10.1038/ncomms9944"
+        },
+        {
+          "label": "Torma, Peotta & Bernevig, Nat. Rev. Phys. 4, 528 (2022)",
+          "url": "https://doi.org/10.1038/s42254-022-00466-y"
+        }
+      ]
+    }
+  ]
+}
