@@ -142,6 +142,26 @@
           "url": "https://doi.org/10.1038/s41586-019-1201-8"
         }
       ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0008",
+      "material_or_claim": "3DSC_MP wide-bandgap semiconductor anomaly (Cr1Cu1O2 / mp-510625, DFT band gap 1.657 eV labeled Tc = 132 K)",
+      "family": "cuprate",
+      "conditions": {
+        "pressure_gpa": 0.0001,
+        "target_temp_k": 132.0,
+        "synthesis_route": "Automated SuperCon-to-Materials-Project database entry (4 entries mapped to mp-510625)"
+      },
+      "failure_category": "non_replicated_transport_artifact",
+      "evidence_boundary": "ab_initio_calculation",
+      "decisive_observation": "Delafossite CuCrO2 (mp-510625) is a 1.657 eV wide-bandgap antiferromagnetic semiconductor, yet 4 SuperCon entries mapped to it carry Tc = 98-132 K. Before quarantining bg >= 1.0 eV anomalies, this single artifact falsely Pareto-dominated and hid 14 genuine high-Tc superconductors (including BSCCO 95.3 K and REBCO 93 K) on the 3DSC_MP frontier.",
+      "lesson_for_models": "Automated materials-discovery pipelines must apply physical provenance gates (e.g., DFT metallicity/band-gap consistency) before Pareto selection or ML training to prevent single database anomalies from corrupting entire frontiers.",
+      "provenance": [
+        {
+          "label": "3DSC_MP dataset (Sommer et al., Sci. Data 2023)",
+          "url": "https://github.com/aimat-lab/3DSC"
+        }
+      ]
     }
   ]
 }
