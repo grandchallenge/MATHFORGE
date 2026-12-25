@@ -102,6 +102,46 @@
           "url": "https://github.com/grandchallenge/INTELLECT/pull/146#issuecomment-7698120552"
         }
       ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0006",
+      "material_or_claim": "High-hull metastable iron-based outlier class (e.g., As2Fe2Mg0.8Sr4Ti1.2O6 / mp-1218475, Tc = 26.0 K, E_hull = 596.5 meV/atom)",
+      "family": "iron-based",
+      "conditions": {
+        "pressure_gpa": 0.0001,
+        "target_temp_k": 26.0,
+        "synthesis_route": "Ambient solid-state synthesis matched in 3DSC_MP (73 iron-based superconductors above 50 meV/atom DFT hull)"
+      },
+      "failure_category": "thermodynamic_hull_disadvantage",
+      "evidence_boundary": "ab_initio_calculation",
+      "decisive_observation": "Across 517 Ferrite entries in 3DSC_MP (SuperCon x Materials Project), 73 experimentally verified Tc >= 20 K superconductors lie >50 meV/atom above the 0 K DFT convex hull (up to 596.5 meV/atom for mp-1218475).",
+      "lesson_for_models": "A naive 0 K DFT convex-hull cutoff without an explicit metastability allowance or disorder/substitutional entropy correction will falsely exclude real iron-based superconductors.",
+      "provenance": [
+        {
+          "label": "3DSC_MP dataset (Sommer et al., Sci. Data 2023)",
+          "url": "https://github.com/aimat-lab/3DSC"
+        }
+      ]
+    },
+    {
+      "id": "GCL-SC-FAIL-0007",
+      "material_or_claim": "Clathrate LaH10 (Fm-3m) evaluated at ambient pressure (0 GPa)",
+      "family": "polyhydride",
+      "conditions": {
+        "pressure_gpa": 0.0001,
+        "target_temp_k": 250.0,
+        "synthesis_route": "High-pressure clathrate phase quenched to 0 GPa (unstable against H2 decomposition)"
+      },
+      "failure_category": "dynamical_phonon_instability",
+      "evidence_boundary": "ab_initio_calculation",
+      "decisive_observation": "While Fm-3m LaH10 superconducts near 250 K at ~170 GPa, decompressing to ambient pressure drives both large convex-hull disadvantage (~190 meV/atom) and imaginary phonon modes causing structural collapse.",
+      "lesson_for_models": "Ambient-pressure screening must couple thermodynamic hull certificates with dynamical phonon stability (omega^2(q) > 0) before investing in full Eliashberg evaluation.",
+      "provenance": [
+        {
+          "label": "Drozdov et al., Nature 569, 528-531 (2019)",
+          "url": "https://doi.org/10.1038/s41586-019-1201-8"
+        }
+      ]
     }
   ]
 }
